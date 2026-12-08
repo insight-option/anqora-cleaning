@@ -249,6 +249,12 @@ footer a{color:var(--white);margin-inline-start:18px}
 .float-wa{position:fixed;bottom:20px;inset-inline-end:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;box-shadow:0 6px 20px rgba(16,35,59,.3)}
 .float-wa svg{width:32px;height:32px;color:#fff}
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CN6BTVLFJE"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-CN6BTVLFJE');
+</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -474,11 +480,12 @@ fbq('track','PageView');
                :['Booking request – Anqora','Package: '+pack,'Cleaners: '+n,price,'Area: '+area];
     if(date) lines.push((ar?'التاريخ: ':'Date: ')+date);
     var waUrl='https://wa.me/97471209880?text='+encodeURIComponent(lines.join('\n'));
+    if(window.gtag)gtag('event','generate_lead',{currency:'QAR',value:p==='m'?MONTHLY*n:PRICE[p]*n,package:p==='m'?'monthly':p+'h',cleaners:n});
     if(window.fbq){fbq('track','Lead',{content_name:p==='m'?'monthly':p+'h',num_items:n,currency:'QAR',value:p==='m'?MONTHLY*n:PRICE[p]*n});setTimeout(function(){window.location.href=waUrl;},400);}
     else{window.location.href=waUrl;}
   });
   // Contact event for every direct WhatsApp or phone link
-  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(a&&window.fbq)fbq('track','Contact',{method:a.href.indexOf('tel:')===0?'phone':'whatsapp'});});
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(!a)return;var m=a.href.indexOf('tel:')===0?'phone':'whatsapp';if(window.fbq)fbq('track','Contact',{method:m});if(window.gtag)gtag('event','contact',{method:m});});
 })();
 </script>
 </body>
