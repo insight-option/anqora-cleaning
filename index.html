@@ -249,6 +249,18 @@ footer a{color:var(--white);margin-inline-start:18px}
 .float-wa{position:fixed;bottom:20px;inset-inline-end:20px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--leaf);display:grid;place-items:center;box-shadow:0 6px 20px rgba(16,35,59,.3)}
 .float-wa svg{width:32px;height:32px;color:#fff}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2558508991293585');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2558508991293585&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <header>
@@ -461,8 +473,12 @@ footer a{color:var(--white);margin-inline-start:18px}
     var lines=ar?['طلب حجز – انقوره','الباقة: '+pack,'عدد العاملات: '+n,price,'المنطقة: '+area]
                :['Booking request – Anqora','Package: '+pack,'Cleaners: '+n,price,'Area: '+area];
     if(date) lines.push((ar?'التاريخ: ':'Date: ')+date);
-    window.location.href='https://wa.me/97471209880?text='+encodeURIComponent(lines.join('\n'));
+    var waUrl='https://wa.me/97471209880?text='+encodeURIComponent(lines.join('\n'));
+    if(window.fbq){fbq('track','Lead',{content_name:p==='m'?'monthly':p+'h',num_items:n,currency:'QAR',value:p==='m'?MONTHLY*n:PRICE[p]*n});setTimeout(function(){window.location.href=waUrl;},400);}
+    else{window.location.href=waUrl;}
   });
+  // Contact event for every direct WhatsApp or phone link
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');if(a&&window.fbq)fbq('track','Contact',{method:a.href.indexOf('tel:')===0?'phone':'whatsapp'});});
 })();
 </script>
 </body>
